@@ -5,60 +5,60 @@ Los escenarios se documentan desde la perspectiva de Caja Negra: describen objet
 ## UC-01 – Consultar condiciones integradas de una intersección
 - **Actor principal:** Analista de movilidad/ambiente.
 - **Actores secundarios:** Operador del centro de control.
-- **Objetivo:** Consultar información ambiental y vehicular integrada para una intersección o zona y un periodo seleccionado.
+- **Objetivo:** Obtener una vista unificada de las variables ambientales y el flujo vehicular de una intersección específica durante un rango de tiempo determinado.
 - **Sujeto (SoI):** EcoTráfico-IoT.
-- **Precondiciones:** La plataforma se encuentra disponible; existen registros recibidos para la zona/periodo consultado o se debe informar su ausencia; el actor cuenta con autorización conforme a política pendiente de definición.
-- **Disparador:** El analista necesita revisar las condiciones ambientales y vehiculares de una intersección durante un intervalo determinado.
+- **Precondiciones:** El sistema se encuentra operativo; el actor cuenta con permisos de acceso vigentes según política por definir; existen mediciones registradas o el sistema puede reportar su ausencia.
+- **Disparador:** El analista o el operador requiere evaluar el comportamiento conjunto del tránsito y la calidad ambiental en un punto vial específico.
 - **Flujo principal:**
-  1. El actor solicita la consulta e identifica la intersección/zona y el periodo.
-  2. El SoI verifica que los parámetros de consulta sean válidos.
-  3. El SoI recupera los registros disponibles para las variables observadas.
-  4. El SoI organiza la información por tiempo y ubicación.
-  5. El SoI presenta las condiciones ambientales y el flujo vehicular, indicando valores, unidades, marcas temporales y disponibilidad/ausencia de datos.
-  6. El actor revisa la información presentada.
+  1. El actor ingresa al sistema e indica la intersección o zona de interés junto con el intervalo de tiempo a revisar.
+  2. El SoI valida que la ubicación y el rango temporal correspondan a un ámbito permitido y coherente.
+  3. El SoI busca y extrae los registros almacenados de las cinco variables observadas para dicho punto.
+  4. El SoI vincula temporal y espacialmente las mediciones ambientales con el conteo vehicular.
+  5. El SoI despliega la información integrada con sus unidades, marcas de tiempo y etiquetas de disponibilidad o ausencia de datos.
+  6. El actor inspecciona los resultados obtenidos para su evaluación.
 - **Flujos alternativos:**
-  - **A1.** Si el actor no especifica un periodo, el SoI solicita que lo indique o aplica un periodo predeterminado únicamente si este ha sido acordado y documentado.
-  - **A2.** Si existen registros parciales, el SoI presenta los datos disponibles e identifica los intervalos sin información, sin completar valores de manera ficticia.
+  - **A1.** Si el actor omite el rango temporal, el SoI le solicita precisarlo o aplica una ventana por defecto previamente acordada y documentada.
+  - **A2.** Si existen tramos sin mediciones dentro del periodo solicitado, el SoI muestra los datos disponibles y señala explícitamente los vacíos sin inventar ni interpolar valores.
 - **Excepciones:**
-  - **E1.** Si la intersección/zona solicitada no pertenece al ámbito configurado, el SoI informa que no hay datos consultables para esa ubicación.
-  - **E2.** Si no existen registros para el periodo, el SoI comunica que no hay información disponible.
-  - **E3.** Si ocurre un fallo temporal de consulta, el SoI informa que no pudo completar la operación y evita presentar datos como actuales.
-- **Postcondiciones:** La información disponible queda presentada para consulta. No se modifica la medición original ni se infieren datos faltantes.
+  - **E1.** Si la intersección consultada no está registrada en el piloto, el SoI notifica que la ubicación está fuera de cobertura.
+  - **E2.** Si no existe ningún registro en el intervalo solicitado, el SoI informa la ausencia total de datos para esa consulta.
+  - **E3.** Si ocurre una interrupción interna al procesar la consulta, el SoI avisa del error temporal y evita mostrar información desactualizada como vigente.
+- **Postcondiciones:** El actor visualiza el estado ambiental y vehicular integrado del punto consultado sin que los registros históricos originales sufran modificaciones.
 - **Necesidades B1 relacionadas:** NEED-01, NEED-07.
-- **Flujos B3 relacionados:** FL-01, FL-03, FL-04.
+- **Flujos B3 relacionados:** FL-01, FL-03, FL-04, FL-12.
 - **MoE B4 relacionadas:** MOE-02, MOE-04, MOE-05.
-- **Supuestos/asuntos por validar:** Autorización de acceso por rol; periodo predeterminado; ámbito/configuración de zonas piloto.
-- **Criterios de aceptación:** La consulta identifica zona y periodo; muestra las variables disponibles con referencia temporal, unidad y ubicación; distingue registros ausentes de valores medidos; no presenta información no disponible como si fuera válida.
+- **Supuestos/asuntos por validar:** Política de permisos por perfil de usuario; ventana de tiempo predeterminada; criterios de selección de intersecciones piloto.
+- **Criterios de aceptación:** El resultado corresponde exactamente a la zona y periodo solicitados; presenta valores con unidad y hora exacta; diferencia claramente los datos medidos de los intervalos vacíos.
 
 ## UC-02 – Gestionar alerta por superación de umbral ambiental
 - **Actor principal:** Operador del centro de control.
-- **Actores secundarios:** Ciudadano/conductor, únicamente si la comunicación pública se define como parte del alcance y política de publicación.
-- **Objetivo:** Recibir y consultar una alerta local cuando una medición válida supera un umbral ambiental definido.
+- **Actores secundarios:** Ciudadano/conductor (únicamente si se aprueba la difusión pública de alertas).
+- **Objetivo:** Detectar de forma inmediata cuando una variable ambiental rebasa su límite permitido y notificar oportunamente al operador con el contexto necesario.
 - **Sujeto (SoI):** EcoTráfico-IoT.
-- **Precondiciones:** La plataforma está operativa; recibe mediciones; los umbrales aplicables están configurados y versionados. Umbrales del caso: CO₂ > 1000 ppm, temperatura > 38 °C o ICA > 150.
-- **Disparador:** Una medición válida recibida por el SoI supera uno de los umbrales ambientales definidos.
+- **Precondiciones:** El sistema está activo recibiendo datos del entorno; los límites de alerta están cargados y vigentes (CO₂ > 1000 ppm, temperatura > 38 °C o ICA > 150).
+- **Disparador:** Ingresa al SoI una nueva lectura ambiental válida cuyo valor supera el umbral configurado.
 - **Flujo principal:**
-  1. El SoI recibe una medición con variable, valor, unidad, instante y referencia espacial.
-  2. El SoI verifica que la medición sea utilizable conforme a reglas de validación pendientes de precisar.
-  3. El SoI compara el valor con el umbral correspondiente.
-  4. Al detectar la superación, el SoI genera una alerta local.
-  5. El SoI registra la variable, el valor, el umbral, la ubicación y la marca temporal.
-  6. El SoI comunica la alerta al operador por el mecanismo de interacción disponible.
-  7. El operador consulta el detalle de la alerta.
+  1. El SoI captura una medición del entorno con su tipo de variable, magnitud, unidad, hora y ubicación.
+  2. El SoI comprueba que el dato cumpla las reglas mínimas de validez antes de procesarlo.
+  3. El SoI contrasta el valor validado contra el umbral definido para esa variable.
+  4. Al confirmar que se excede el límite, el SoI dispara una alerta local de forma inmediata.
+  5. El SoI almacena el evento de alerta junto con la lectura que lo originó, el umbral superado, el punto vial y la hora.
+  6. El SoI envía el aviso contextualizado al operador del centro de control.
+  7. El operador revisa la notificación y el detalle de la condición detectada.
 - **Flujos alternativos:**
-  - **A1.** Si la medición no supera el umbral, no se genera esta alerta y el registro continúa disponible para consulta.
-  - **A2.** Si se detectan varias variables sobre sus umbrales, el SoI registra las condiciones correspondientes y evita duplicidades no justificadas.
-  - **A3.** Si la conectividad a internet no está disponible, la alerta local se genera sin depender de la conexión externa; los datos pendientes se conservan para sincronización posterior.
+  - **A1.** Si la lectura está dentro de los rangos normales, el SoI no emite alerta y solo guarda el registro para consultas regulares.
+  - **A2.** Si dos o más variables superan sus límites al mismo tiempo, el SoI registra cada condición evitando generar notificaciones redundantes.
+  - **A3.** Si se pierde la conexión a internet, el SoI genera la alerta localmente sin demora y retiene el evento para sincronizarlo al volver la red.
 - **Excepciones:**
-  - **E1.** Si la medición no supera la validación de calidad, no se debe tratar como una superación confirmada; el SoI registra o comunica la condición de dato no válido según reglas por definir.
-  - **E2.** Si falla el canal de comunicación con el operador, el SoI conserva el evento y aplica el mecanismo alternativo que se defina; no se asume el mecanismo en Caja Negra.
-- **Postcondiciones:** La alerta local queda generada en menos de 500 ms según la condición del caso, y el evento queda registrado con contexto suficiente para su consulta.
+  - **E1.** Si la medición resulta inválida o corrupta según las reglas de calidad, el SoI descarta la generación de alerta y registra el incidente de dato no válido.
+  - **E2.** Si el canal hacia el operador falla, el SoI resguarda la alerta en memoria y recurre al medio de notificación alterno que se defina fuera de Caja Negra.
+- **Postcondiciones:** La alerta local se emite en un tiempo menor a 500 ms desde su detección y queda registrada con trazabilidad completa para auditoría o consulta.
 - **Necesidades B1 relacionadas:** NEED-02.
 - **Flujos B3 relacionados:** FL-01, FL-02.
 - **MoE B4 relacionadas:** MOE-01.
-- **Supuestos/asuntos por validar:** Reglas de validación de medición; mecanismo alternativo ante falla de canal; política de comunicación pública.
-- **Criterios de aceptación:** La alerta corresponde a una medición válida que supera el umbral aplicable; identifica variable, valor, unidad, ubicación y hora; la generación local cumple el límite de menos de 500 ms.
-- **Precaución:** Este caso no define la condición crítica compuesta por congestión alta y mala calidad del aire; la definición operacional de “mala calidad del aire” está pendiente de validación.
+- **Supuestos/asuntos por validar:** Criterios de validación de lecturas; canal de respaldo ante fallas de comunicación; alcance de alertas hacia ciudadanos.
+- **Criterios de aceptación:** La alerta se dispara únicamente ante datos válidos que superen los umbrales del caso; incluye variable, valor, unidad, ubicación y hora; el tiempo de emisión local es inferior a 500 ms.
+- **Precaución:** Este escenario cubre únicamente los umbrales individuales definidos; la condición crítica compuesta (congestión > 25 veh/min + mala calidad del aire) queda pendiente de validación hasta precisar el criterio de mala calidad del aire.
 
 ## UC-03 – Consultar históricos y tendencias
 - **Actor principal:** Analista de movilidad/ambiente.
@@ -120,7 +120,7 @@ Los escenarios se documentan desde la perspectiva de Caja Negra: describen objet
 - **Actores secundarios:** Infraestructura/servicio de conectividad (entidad externa).
 - **Objetivo:** Verificar que la información generada durante una pérdida de conectividad se conserve temporalmente y se sincronice al restablecerse la conexión.
 - **Sujeto (SoI):** EcoTráfico-IoT.
-- **Precondiciones:** El SoI está operativo en su ámbito de primera fase; existe una política/definición pendiente sobre la unidad de “50 lecturas”; el personal técnico tiene autorización para consultar estado operativo.
+- **Precondiciones:** El SoI está operativo en su ámbito de primera fase; el personal técnico tiene autorización para consultar estado operativo.
 - **Disparador:** Se detecta una pérdida de conectividad o el restablecimiento posterior del servicio de conectividad.
 - **Flujo principal:**
   1. El SoI detecta la interrupción de conectividad con la infraestructura externa.
@@ -137,9 +137,9 @@ Los escenarios se documentan desde la perspectiva de Caja Negra: describen objet
   - **E2.** Si no hay evidencia de sincronización, el SoI marca el estado como pendiente/no confirmado.
 - **Postcondiciones:** Los registros conservados quedan identificados con su estado de sincronización; el personal técnico conoce si hubo pérdida, conservación, sincronización o falla.
 - **Necesidades B1 relacionadas:** NEED-05, NEED-08.
-- **Flujos B3 relacionados:** FL-06, FL-07, FL-08.
+- **Flujos B3 relacionados:** FL-06, FL-07, FL-09, FL-13.
 - **MoE B4 relacionadas:** MOE-03, MOE-06.
-- **Supuestos/asuntos por validar:** Significado exacto de “al menos 50 lecturas”; criterio de confirmación de sincronización; manejo de duplicados; ventana máxima de desconexión soportada.
+- **Supuestos/asuntos por validar:** Política pendiente de definir sobre la unidad exacta de “al menos 50 lecturas” (por variable, por nodo o registro multivariable completo); criterio de confirmación de sincronización; manejo de duplicados; ventana máxima de desconexión soportada.
 - **Criterios de aceptación:** Ante desconexión, el SoI conserva al menos el mínimo de lecturas definido por el caso; al restablecer conectividad, intenta sincronizar; el estado de registros pendientes/sincronizados/fallidos es consultable.
 
 ## UC-06 – Revisar calidad y estado de la información
@@ -163,7 +163,7 @@ Los escenarios se documentan desde la perspectiva de Caja Negra: describen objet
   - **E2.** Si la consulta de estado falla, el SoI informa la imposibilidad de completar la revisión.
 - **Postcondiciones:** El actor cuenta con una vista del estado/calidad de la información; los registros no se alteran sin una regla o acción autorizada definida.
 - **Necesidades B1 relacionadas:** NEED-06, NEED-08.
-- **Flujos B3 relacionados:** FL-03, FL-07.
+- **Flujos B3 relacionados:** FL-03, FL-07, FL-10.
 - **MoE B4 relacionadas:** MOE-04, MOE-06.
 - **Supuestos/asuntos por validar:** Reglas de validación, umbrales de atraso, definición de dato incompleto/inválido, permisos de administración y acciones correctivas autorizadas.
 - **Criterios de aceptación:** El SoI distingue datos válidos de no válidos/incompletos/atrasados/pendientes cuando existe evidencia; no clasifica como válido un registro con estado indeterminado; presenta metadatos mínimos de tiempo y ubicación cuando están disponibles.

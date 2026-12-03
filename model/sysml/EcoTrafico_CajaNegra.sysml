@@ -7,7 +7,7 @@ package EcoTrafico_CajaNegra {
     // Sistema de Interés (SoI)
     part def PlataformaEcoTrafico;
 
-    // Actores y entidades externas (B2/B3)
+    // Actores y entidades externas (B1/B2/B3)
     part def GerenciaMovilidadAmbiente;
     part def OperadorCentroControl;
     part def AnalistaMovilidadAmbiente;
@@ -17,6 +17,8 @@ package EcoTrafico_CajaNegra {
     part def InfraestructuraConectividad;
     part def EntornoVialAtmosferico;
     part def ServicioAnaliticaFutura;
+    part def AutoridadesTransitoFiscalizacion;
+    part def ProveedorConectividad;
 
     // B2 - Casos de uso. Los escenarios detallados están en docs/02_Escenarios_B2.md.
     use case def <'UC-01'> UC01_ConsultarCondicionesIntegradas {
@@ -81,9 +83,10 @@ package EcoTrafico_CajaNegra {
     use case def <'UC-07'> UC07_ConsultarIndicadoresGestion {
         subject sistema : PlataformaEcoTrafico;
         actor gerencia : GerenciaMovilidadAmbiente;
+        actor autoridades : AutoridadesTransitoFiscalizacion;
         objective {
             doc /* Consultar indicadores agregados para apoyar decisiones de movilidad
-                   y gestión ambiental. Caso opcional justificado por NEED-07. */
+                   y gestión ambiental. Caso opcional justificado por NEED-07 y NEED-09. */
         }
     }
 
@@ -101,6 +104,8 @@ package EcoTrafico_CajaNegra {
         part administrador : AdministradorAutorizado;
         part conectividad : InfraestructuraConectividad;
         part analiticaFutura : ServicioAnaliticaFutura;
+        part autoridades : AutoridadesTransitoFiscalizacion;
+        part proveedorConectividad : ProveedorConectividad;
     }
 
     // Vista de contexto exportable como diagrama desde Syside.

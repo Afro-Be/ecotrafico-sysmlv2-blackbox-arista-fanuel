@@ -27,18 +27,25 @@ Por ello, la Gerencia solicita a un equipo de Ingeniería de Sistemas una Plataf
 | Visualización | Información para ciudadanos/conductores y analistas del centro de control. | Definir qué información es pública y cuál requiere autorización. |
 | Evolución futura | IA para predecir picos de contaminación 30 minutos antes y recomendar desvíos. | No tratar la predicción como capacidad disponible en la primera fase. |
 
-## 4. Ficha del Sistema de Interés (SoI)
+## 4. Restricciones del sistema
+De acuerdo con el contexto operacional del caso, el Sistema de Interés (SoI) está sujeto a las siguientes restricciones de diseño y operación (que no constituyen necesidades de los interesados ni decisiones de arquitectura interna):
+- **Entorno de operación:** Despliegue en exteriores expuestos a condiciones ambientales urbanas.
+- **Alimentación energética:** Operación autónoma mediante energía solar y baterías.
+- **Presupuesto de potencia:** Consumo energético máximo de **1.5 W** por punto de monitoreo.
+- **Arquitectura general:** Solución distribuida, autónoma y de bajo costo.
+
+## 5. Ficha del Sistema de Interés (SoI)
 | Ficha SoI | Contenido |
 |---|---|
 | Nombre del SoI | Plataforma IoT Evolutiva para Monitoreo Ambiental y Flujo Vehicular Urbano (EcoTráfico-IoT) |
 | Propósito | Integrar y presentar información ambiental y vehicular contextualizada por zona y periodo, identificar condiciones que requieren atención, emitir alertas locales oportunas y conservar información histórica para apoyar la supervisión y gestión urbana. |
 | Beneficiarios principales | Gerencia de Movilidad y Gestión Ambiental; operadores del centro de control; analistas de movilidad/ambiente; ciudadanos/conductores; personal técnico de operación y mantenimiento; administradores autorizados. |
-| Incluye en primera fase | Monitoreo de las cinco variables definidas, integración temporal/espacial de información, validación local básica según reglas por definir, alertas por umbrales definidos, consulta de información e históricos, conservación temporal ante pérdida de conectividad y sincronización posterior. |
-| Se reserva para fase futura | Predicción de picos de contaminación con horizonte de 30 minutos y recomendaciones preventivas/desvíos basadas en analítica predictiva. |
-| Exclusiones | Diseño interno de sensores, ESP32, gateway, broker MQTT, base de datos, backend, microservicios, dashboard específico, algoritmos/modelos de IA, selección definitiva de hardware y arquitectura de despliegue interna. |
-| Supuestos y asuntos por validar | Ver sección 5. |
+| Incluye en primera fase | Monitoreo de cinco variables (temperatura, humedad, calidad del aire, CO₂ y flujo vehicular), validación local, emisión de alertas locales (< 500 ms), conservación temporal (mín. 50 lecturas) y sincronización ante cortes de conectividad, y consulta de información e históricos. |
+| Se reserva para fase futura | Analítica predictiva mediante IA para anticipar picos de contaminación con horizonte de 30 minutos y recomendar desvíos preventivos. |
+| Exclusiones | **De arquitectura interna (Caja Blanca):** diseño interno de sensores, ESP32, gateway, broker MQTT, base de datos, backend, microservicios, dashboard específico y selección de hardware. **De alcance operacional:** control automático o modificación de tiempos de semáforos *(Supuesto)*; ejecución directa de operativos policiales, desvíos físicos o acciones de emergencia ante alertas por parte de autoridades *(Supuesto)*; implementación de algoritmos de predicción con IA en la primera fase. |
+| Supuestos y asuntos por validar | Ver sección 6. |
 
-## 5. Supuestos, ambigüedades y asuntos por validar
+## 6. Supuestos, ambigüedades y asuntos por validar
 1. **Delimitación geográfica del piloto:** el caso no especifica intersecciones o zonas concretas de Lima Metropolitana. No se inventan ubicaciones; se requiere criterio de selección con la Gerencia.
 2. **Definición operacional de “mala calidad del aire”:** la condición crítica combina congestión alta (> 25 vehículos/minuto) con mala calidad del aire, pero el umbral/criterio ambiental no está definido.
 3. **Unidad de “50 lecturas”:** no se especifica si son 50 lecturas por variable, por nodo o 50 registros multivariable completos. Se registra como pendiente de validación.

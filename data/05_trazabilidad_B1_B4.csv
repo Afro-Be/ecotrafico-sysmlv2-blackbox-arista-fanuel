@@ -1,9 +1,11 @@
 ﻿Necesidad,Caso_de_uso,Flujos_contexto,MoE,Justificacion_o_brecha
-NEED-01,UC-01,FL-01; FL-03; FL-04,MOE-02; MOE-04,Integración de información ambiental y vehicular por zona y periodo; cobertura válida dependiente de datos disponibles.
-NEED-02,UC-02,FL-01; FL-02,MOE-01,Alerta local contextualizada ante superación de umbral; oportunidad definida en el caso.
+NEED-01,UC-01,FL-01; FL-03; FL-04; FL-12,MOE-02; MOE-04,Integración de información ambiental y vehicular por zona y periodo; cobertura válida dependiente de datos disponibles.
+NEED-02,UC-02,FL-01; FL-02,MOE-01,Alerta local contextualizada ante superación de umbral; oportunidad definida en el caso (< 500 ms).
 NEED-03,UC-03,FL-03; FL-04,MOE-04; MOE-06,Consulta histórica para tendencias; requiere consistencia y completitud de históricos.
 NEED-04,UC-04,FL-05,MOE-05,Información pública comprensible y pertinente; política de publicación pendiente.
-NEED-05,UC-05,FL-06; FL-07,MOE-03,Continuidad ante desconexión y verificación de sincronización; unidad exacta de “50 lecturas” pendiente.
-NEED-06,UC-06,FL-03; FL-07,MOE-04,Revisión de calidad/estado de información; reglas de validación pendientes.
-NEED-07,UC-01; UC-03; UC-07,FL-03; FL-04,MOE-04; MOE-05,Comparación de zonas e indicadores agregados para gestión; UC-07 opcional y sin escenario detallado.
-NEED-08,UC-05; UC-06,FL-06; FL-07; FL-08,MOE-03; MOE-06,Preparación de datos para futura analítica; no implica capacidad predictiva activa en primera fase.
+NEED-05,UC-05,FL-06; FL-07; FL-09; FL-13,MOE-03,"Continuidad ante desconexión y verificación de sincronización; se retira FL-08 por ser de fase futura. Brecha: unidad exacta de ""50 lecturas"" pendiente de validación."
+NEED-06,UC-06,FL-03; FL-07; FL-10,MOE-04,Revisión de calidad/estado de información; reglas de validación pendientes de definición.
+NEED-07,UC-01; UC-03; UC-07,FL-03; FL-04; FL-11; FL-12,MOE-04; MOE-05,Comparación de zonas e indicadores agregados para gestión; UC-07 opcional y sin escenario detallado en Markdown.
+NEED-08,UC-05; UC-06,FL-06; FL-07; FL-08; FL-13,MOE-03; MOE-06,Preparación de datos para futura analítica; FL-08 aplica solo en fase futura. No implica capacidad predictiva activa en primera fase.
+NEED-09,UC-07 (referencial),FL-11,MOE-05,Necesidad inferida para autoridades; brecha: no cuenta con caso de uso ni flujo exclusivo definido en el enunciado del caso (pendiente validar alcance).
+NEED-10,UC-05,FL-06; FL-13,MOE-03,Necesidad inferida para proveedor de conectividad; brecha: requiere definir acuerdos de nivel de servicio (SLA) y protocolo de confirmación de sincronización.
