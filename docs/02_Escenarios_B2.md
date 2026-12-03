@@ -136,7 +136,7 @@ Los escenarios se documentan desde la perspectiva de Caja Negra: describen objet
   - **E1.** Si falla la sincronización tras restablecer conectividad, el SoI conserva los registros pendientes cuando sea posible y reporta el fallo.
   - **E2.** Si no hay evidencia de sincronización, el SoI marca el estado como pendiente/no confirmado.
 - **Postcondiciones:** Los registros conservados quedan identificados con su estado de sincronización; el personal técnico conoce si hubo pérdida, conservación, sincronización o falla.
-- **Necesidades B1 relacionadas:** NEED-05, NEED-08.
+- **Necesidades B1 relacionadas:** NEED-05, NEED-08, NEED-10.
 - **Flujos B3 relacionados:** FL-06, FL-07, FL-09, FL-13.
 - **MoE B4 relacionadas:** MOE-03, MOE-06.
 - **Supuestos/asuntos por validar:** Política pendiente de definir sobre la unidad exacta de “al menos 50 lecturas” (por variable, por nodo o registro multivariable completo); criterio de confirmación de sincronización; manejo de duplicados; ventana máxima de desconexión soportada.
