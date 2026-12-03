@@ -6,7 +6,6 @@ package EcoTrafico_CajaNegra {
 
     // Sistema de Interés (SoI)
     part def PlataformaEcoTrafico;
-    part ecoTrafico : PlataformaEcoTrafico;
 
     // Actores y entidades externas (B2/B3)
     part def GerenciaMovilidadAmbiente;
@@ -20,7 +19,7 @@ package EcoTrafico_CajaNegra {
     part def ServicioAnaliticaFutura;
 
     // B2 - Casos de uso. Los escenarios detallados están en docs/02_Escenarios_B2.md.
-    use case def UC01_ConsultarCondicionesIntegradas {
+    use case def <'UC-01'> UC01_ConsultarCondicionesIntegradas {
         subject sistema : PlataformaEcoTrafico;
         actor analista : AnalistaMovilidadAmbiente;
         actor operador : OperadorCentroControl;
@@ -30,25 +29,28 @@ package EcoTrafico_CajaNegra {
         }
     }
 
-    use case def UC02_GestionarAlertaUmbralAmbiental {
+    use case def <'UC-02'> UC02_GestionarAlertaUmbralAmbiental {
         subject sistema : PlataformaEcoTrafico;
         actor operador : OperadorCentroControl;
+        actor ciudadano : CiudadanoConductor;
         objective {
             doc /* Recibir y consultar una alerta local cuando una medición válida
                    supera un umbral ambiental definido en el caso. */
         }
     }
 
-    use case def UC03_ConsultarHistoricosTendencias {
+    use case def <'UC-03'> UC03_ConsultarHistoricosTendencias {
         subject sistema : PlataformaEcoTrafico;
         actor analista : AnalistaMovilidadAmbiente;
+        actor operador : OperadorCentroControl;
+        actor gerencia : GerenciaMovilidadAmbiente;
         objective {
             doc /* Consultar registros históricos para analizar tendencias y comparar
                    condiciones ambientales y vehiculares entre zonas y periodos. */
         }
     }
 
-    use case def UC04_ConsultarInformacionPublica {
+    use case def <'UC-04'> UC04_ConsultarInformacionPublica {
         subject sistema : PlataformaEcoTrafico;
         actor ciudadano : CiudadanoConductor;
         objective {
@@ -57,16 +59,17 @@ package EcoTrafico_CajaNegra {
         }
     }
 
-    use case def UC05_GestionarContinuidadSincronizacion {
+    use case def <'UC-05'> UC05_GestionarContinuidadSincronizacion {
         subject sistema : PlataformaEcoTrafico;
         actor tecnico : PersonalOperacionMantenimiento;
+        actor conectividad : InfraestructuraConectividad;
         objective {
             doc /* Verificar la conservación temporal de información ante pérdida de
                    conectividad y su sincronización al restablecer el servicio. */
         }
     }
 
-    use case def UC06_RevisarCalidadEstadoInformacion {
+    use case def <'UC-06'> UC06_RevisarCalidadEstadoInformacion {
         subject sistema : PlataformaEcoTrafico;
         actor administrador : AdministradorAutorizado;
         objective {
@@ -75,7 +78,7 @@ package EcoTrafico_CajaNegra {
         }
     }
 
-    use case def UC07_ConsultarIndicadoresGestion {
+    use case def <'UC-07'> UC07_ConsultarIndicadoresGestion {
         subject sistema : PlataformaEcoTrafico;
         actor gerencia : GerenciaMovilidadAmbiente;
         objective {
@@ -98,5 +101,10 @@ package EcoTrafico_CajaNegra {
         part administrador : AdministradorAutorizado;
         part conectividad : InfraestructuraConectividad;
         part analiticaFutura : ServicioAnaliticaFutura;
+    }
+
+    // Vista de contexto exportable como diagrama desde Syside.
+    view contextoCajaNegraView {
+        expose contextoCajaNegra;
     }
 }
