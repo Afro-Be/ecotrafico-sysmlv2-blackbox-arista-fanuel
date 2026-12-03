@@ -1,6 +1,6 @@
-# EcoTráfico-IoT – Starter Kit de Caja Negra (MagicGrid / SysML v2)
+# EcoTráfico-IoT – Caja Negra (MagicGrid / SysML v2) – LAB03
 
-Este repositorio es un punto de partida para la Práctica 3. Reutiliza el entorno de VS Code + Syside configurado en el Laboratorio 2.
+Proyecto propio de la práctica LAB03: modelo SysML v2 de la capa Problema / Caja Negra (MagicGrid) para EcoTráfico-IoT, elaborado y validado con VS Code + Syside.
 
 ## Alcance
 Se trabaja exclusivamente la capa Problema / Caja Negra de MagicGrid:
@@ -17,13 +17,6 @@ El SoI se mantiene como una unidad. No se modelan todavía sensores, ESP32, gate
 - `model/sysml/EcoTrafico_CajaNegra.sysml`: modelo textual inicial SysML v2.
 - `data/`: catálogos CSV y matriz de trazabilidad.
 - `evidence/`: diagramas y capturas de validación.
-
-## Trabajo del estudiante
-1. Revisar y completar los CSV, distinguiendo hechos, inferencias y asuntos por validar.
-2. Revisar las definiciones de casos de uso del archivo `.sysml` y mantener consistencia con el catálogo.
-3. Completar escenarios UC-03 a UC-06 (UC-07 es opcional y debe justificarse).
-4. Validar sintaxis con la versión de Syside instalada. La cobertura de diagramas y ciertas construcciones puede variar según versión.
-5. Guardar evidencias reales y realizar commit.
 
 ## Advertencias del caso
 - La condición “mala calidad del aire” que combinada con congestión alta define condición crítica no tiene umbral operacional especificado.
