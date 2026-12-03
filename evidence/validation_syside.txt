@@ -1,0 +1,5 @@
+﻿Syside check ejecutado: 2026-12-02 (entorno local)
+Comando: syside check model/sysml/EcoTrafico_CajaNegra.sysml
+Resultado: All checks passed!
+Exit code: 0
+Herramienta: C:\Users\larista\.vscode\extensions\sensmetry.syside-1.1.0\bundled\syside-cli\syside.exe
